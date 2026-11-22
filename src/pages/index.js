@@ -11,8 +11,7 @@ import Benefits from '../sections/benefits';
 import Features from '../sections/features';
 import Pricing from '../sections/pricing';
 import Faq from '../sections/faq';
-
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://home.frontbaseapp.com';
+import { canonicalFor } from 'lib/site';
 
 export default function IndexPage() {
   // Arriving from /privacy or /terms as "/#pricing", the browser's own jump to
@@ -41,7 +40,7 @@ export default function IndexPage() {
           <SEO
             title="Frontbase — Run your newsletter and pay only for the emails you send"
             description="Frontbase is a newsletter platform with unlimited subscribers on every plan. Write, schedule, host your archive and automate welcome sequences — and pay per email sent, not per subscriber. From $19 a month."
-            canonical={`${SITE_URL}/`}
+            canonical={canonicalFor('/')}
           />
           <Banner />
           <ProductPreview />

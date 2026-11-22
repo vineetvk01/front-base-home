@@ -5,6 +5,7 @@ import theme from 'theme';
 import SEO from 'components/seo';
 import Layout from 'components/layout';
 import Privacy from 'components/privacyHtml';
+import { canonicalFor } from 'lib/site';
 
 export default function IndexPage() {
   return (
@@ -14,6 +15,7 @@ export default function IndexPage() {
           <SEO
             title="Frontbase — Privacy Policy"
             description="How Frontbase handles personal data: what we collect about publishers, how we process subscriber lists on their behalf, email measurement, retention and your rights."
+            canonical={canonicalFor('/privacy')}
           />
           <Privacy />
         </Layout>

@@ -1,4 +1,7 @@
 # netlify.toml
 [build]
-  command = "next build"
+  # "npm run build", not "next build": npm is what fires the postbuild script,
+  # and postbuild is where next-sitemap writes robots.txt and the sitemaps.
+  # Calling next build directly skips it and ships the site with no sitemap.
+  command = "npm run build"
   publish = "out"

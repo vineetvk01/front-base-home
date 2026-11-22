@@ -1,11 +1,12 @@
 import React from 'react';
 import Head from 'next/head';
+import { SITE_URL } from 'lib/site';
 
 export default function SEO({
   title = 'Frontbase — Newsletter platform priced per email sent',
   description = 'Frontbase is a newsletter platform with unlimited subscribers on every plan. Write, schedule, host your archive and automate welcome sequences — and pay per email sent, not per subscriber.',
   author = 'Frontbase',
-  url = 'https://home.frontbaseapp.com',
+  url = SITE_URL,
   // The source asset is a 1828x378 banner (4.84:1). LinkedIn, X and Slack all
   // unfurl at roughly 1.91:1, which would centre-crop it and lose the outer
   // thirds, so the Cloudinary transform pads it to 1200x630 — b_auto matches
