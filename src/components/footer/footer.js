@@ -23,6 +23,7 @@ export default function Footer() {
             <EmailSignupForm
               inputId={FOOTER_EMAIL_INPUT_ID}
               formId={FOOTER_FORM_ANCHOR_ID}
+              location="footer"
             />
             <Text sx={styles.formNote}>
               14-day free trial &middot; No credit card &middot; Unlimited

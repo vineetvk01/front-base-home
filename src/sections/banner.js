@@ -78,6 +78,7 @@ export default function Banner() {
           formId={HERO_FORM_ANCHOR_ID}
           nudge={isNudging}
           onNudgeEnd={() => setIsNudging(false)}
+          location="hero"
         />
 
         <Box sx={styles.banner.subTextContainer}>

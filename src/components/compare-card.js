@@ -2,6 +2,7 @@
 import React from 'react';
 import { slugify } from 'lib/slug';
 import styles from 'components/blogStyles';
+import { EVENTS, trackBeforeNavigation } from 'lib/analytics';
 
 // One card per comparison page. The logo tile falls back to a wordmark set in
 // the competitor's own name: we do not ship competitors' logo files, and a
@@ -11,6 +12,17 @@ import styles from 'components/blogStyles';
 export default function CompareCard({ post }) {
   const name = post.competitor || post.title;
   const hasChip = post.priceAnchor && post.priceUs && post.priceThem;
+
+  // `link` distinguishes the three ways into the same page, which is the point
+  // of tracking them separately: a migration click is a much warmer signal than
+  // a title click.
+  const clicked = (link) => () =>
+    trackBeforeNavigation(EVENTS.COMPARISON_CLICKED, {
+      slug: post.slug,
+      competitor: name,
+      link,
+      source: 'compare_grid',
+    });
 
   return (
     <article sx={styles.compareCard}>
@@ -23,7 +35,7 @@ export default function CompareCard({ post }) {
       </div>
 
       <h3 sx={styles.compareCardTitle}>
-        <a href={post.url} sx={styles.compareCardTitleLink}>
+        <a href={post.url} sx={styles.compareCardTitleLink} onClick={clicked('title')}>
           Frontbase vs {name}
         </a>
       </h3>
@@ -39,13 +51,14 @@ export default function CompareCard({ post }) {
       )}
 
       <p sx={styles.compareCardLinks}>
-        <a href={post.url} sx={styles.compareCardLink}>
+        <a href={post.url} sx={styles.compareCardLink} onClick={clicked('compare')}>
           Compare <span aria-hidden="true">→</span>
         </a>
         {post.competitor && (
           <a
             href={`${post.url}#${slugify(`Moving from ${post.competitor}`)}`}
             sx={styles.compareCardLinkMuted}
+            onClick={clicked('migration')}
           >
             Migration
           </a>

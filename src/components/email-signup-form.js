@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { keyframes } from '@emotion/react';
 import { Box, Text, Button, Input, Label } from 'theme-ui';
 import { FaArrowCircleRight, FaCheckCircle } from 'react-icons/fa';
+import { EVENTS, identifyByEmail, track } from 'lib/analytics';
 
 // The one email capture used in both the hero and the footer, so the two cannot
 // drift apart in look, copy or behaviour. The hero additionally drives the
@@ -29,6 +30,9 @@ export default function EmailSignupForm({
   nudge = false,
   onNudgeEnd,
   align = 'center',
+  // Which copy of the form this is, so hero and footer signups can be told
+  // apart in Mixpanel. The two are otherwise identical by design.
+  location = 'unknown',
 }) {
   const [email, setEmail] = useState('');
   const [status, setStatus] = useState('idle');
@@ -48,8 +52,22 @@ export default function EmailSignupForm({
         body: new URLSearchParams({ [FORM_EMAIL_FIELD]: email }).toString(),
       });
       setStatus('success');
+
+      // Google Forms answers no-cors requests opaquely, so this fires on "the
+      // request left the browser" rather than on a confirmed 200. It is the
+      // same thing the success message tells the user, so the event and the UI
+      // agree — but it will over-count if Forms ever rejects a submission.
+      identifyByEmail(email);
+      track(EVENTS.SIGNUP_SUBMITTED, {
+        location,
+        // Domain only. The address itself goes to Mixpanel as the profile's
+        // $email via identifyByEmail, where it belongs on the person rather
+        // than being copied onto every event.
+        email_domain: email.split('@')[1] || null,
+      });
     } catch (error) {
       setStatus('error');
+      track(EVENTS.SIGNUP_FAILED, { location });
     }
   };
 

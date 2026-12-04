@@ -10,6 +10,7 @@ import CompareCard from 'components/compare-card';
 import JsonLd from 'components/json-ld';
 import { canonicalFor } from 'lib/site';
 import { breadcrumbSchema, graph, organizationSchema } from 'lib/structured-data';
+import { EVENTS, trackBeforeNavigation } from 'lib/analytics';
 import { getComparisonSummaries, getPostSummaries } from 'lib/blog';
 
 export default function BlogIndexPage({ posts, comparisons }) {
@@ -53,10 +54,23 @@ export default function BlogIndexPage({ posts, comparisons }) {
                 </div>
               ) : (
                 <ul sx={styles.list}>
-                  {posts.map((post) => (
+                  {posts.map((post, index) => (
                     <li key={post.slug} sx={styles.listItem}>
                       <h2 sx={styles.cardTitle}>
-                        <a href={`/blog/${post.slug}`} sx={styles.cardTitleLink}>
+                        <a
+                          href={`/blog/${post.slug}`}
+                          sx={styles.cardTitleLink}
+                          onClick={() =>
+                            trackBeforeNavigation(EVENTS.BLOG_POST_CLICKED, {
+                              slug: post.slug,
+                              title: post.title,
+                              // 1-based, so "which result did they pick" reads
+                              // the same way in Mixpanel as it does on the page.
+                              position: index + 1,
+                              source: 'blog_index',
+                            })
+                          }
+                        >
                           {post.title}
                         </a>
                       </h2>
