@@ -21,7 +21,7 @@ pricingAsOf: 'December 4, 2026'
 # subscribers; Creator is $33/mo and Pro $66/mo "for 1,000 email subscribers"
 # (annual billing is $390 and $790 a year, so the $33/$66 figures look like the
 # annual-equivalent rate — the monthly-billing rate is higher).
-draft: true
+draft: false
 tags:
   - kit alternative
   - convertkit alternative

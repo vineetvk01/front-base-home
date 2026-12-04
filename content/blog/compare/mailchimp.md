@@ -26,7 +26,7 @@ pricingAsOf: 'December 4, 2026'
 # Automation flows: none on Free, up to 4 flow steps on Essentials, up to 200
 # flows on Standard and Premium. A/B and multivariate testing are listed under
 # Premium. The Essentials contact ceiling was not stated on the page.
-draft: true
+draft: false
 tags:
   - mailchimp alternative
   - newsletter pricing
