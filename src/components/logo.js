@@ -14,7 +14,7 @@ export default function Logo({ src, ...rest }) {
       }}
       {...rest}
     >
-      <Image src={src} alt="startup landing logo" width="180" />
+      <Image src={src} alt="Frontbase" width="180" />
     </Link>
   );
 }

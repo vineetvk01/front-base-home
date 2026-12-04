@@ -15,7 +15,9 @@ const pulse = keyframes`
 import { nudgeEmailForm } from 'lib/nudge-email-form';
 
 // Annual billing = 10x the monthly price, i.e. 2 months free.
-const plans = [
+// Exported so pages/index.js can derive the AggregateOffer price range from the
+// same figures these cards show.
+export const plans = [
   {
     id: 'starter',
     name: 'Starter',

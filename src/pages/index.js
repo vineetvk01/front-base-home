@@ -9,9 +9,16 @@ import Banner from '../sections/banner';
 import ProductPreview from '../sections/product-preview';
 import Benefits from '../sections/benefits';
 import Features from '../sections/features';
-import Pricing from '../sections/pricing';
-import Faq from '../sections/faq';
+import Pricing, { plans } from '../sections/pricing';
+import Faq, { faqData } from '../sections/faq';
 import { canonicalFor } from 'lib/site';
+import JsonLd from 'components/json-ld';
+import {
+  faqPageSchema,
+  graph,
+  organizationSchema,
+  softwareApplicationSchema,
+} from 'lib/structured-data';
 
 export default function IndexPage() {
   // Arriving from /privacy or /terms as "/#pricing", the browser's own jump to
@@ -38,9 +45,20 @@ export default function IndexPage() {
       <StickyProvider>
         <Layout>
           <SEO
-            title="Frontbase — Run your newsletter and pay only for the emails you send"
-            description="Frontbase is a newsletter platform with unlimited subscribers on every plan. Write, schedule, host your archive and automate welcome sequences — and pay per email sent, not per subscriber. From $19 a month."
+            // Both of these are length-budgeted: titles are cut by Google at
+            // roughly 60 characters and descriptions at roughly 155, and the
+            // previous pair ran to 70 and 208 — truncated mid-sentence in the
+            // result snippet.
+            title="Frontbase — Newsletter software priced per email sent"
+            description="A newsletter platform with unlimited subscribers on every plan. Pay per email sent, not per subscriber. From $19 a month."
             canonical={canonicalFor('/')}
+          />
+          <JsonLd
+            data={graph(
+              organizationSchema(),
+              softwareApplicationSchema(plans),
+              faqPageSchema(faqData)
+            )}
           />
           <Banner />
           <ProductPreview />

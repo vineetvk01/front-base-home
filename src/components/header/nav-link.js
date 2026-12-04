@@ -6,6 +6,12 @@ import { Link as ScrollLink } from 'react-scroll';
 // on "/", so react-scroll has nothing to scroll to from /privacy or /terms and
 // the link silently does nothing. On those pages the same label has to become a
 // real link back to the home page's anchor instead.
+//
+// A menu item whose path starts with "/" is a page of its own (/blog), not a
+// section of the landing page, so it is always a plain link and never a
+// react-scroll target — on any page, including "/".
+const isRoute = (path) => typeof path === 'string' && path.startsWith('/');
+
 export default function NavLink({ path, label, onClick, onNavigate }) {
   const router = useRouter();
   const isHome = router.pathname === '/';
@@ -14,6 +20,14 @@ export default function NavLink({ path, label, onClick, onNavigate }) {
     if (onClick) onClick();
     if (onNavigate) onNavigate();
   };
+
+  if (isRoute(path)) {
+    return (
+      <a href={path} onClick={handleClick}>
+        {label}
+      </a>
+    );
+  }
 
   if (!isHome) {
     return (

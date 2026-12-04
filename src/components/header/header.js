@@ -7,7 +7,9 @@ import NavLink from './nav-link';
 import menuItems from './header.data';
 import { nudgeEmailForm, HERO_FORM_ANCHOR_ID } from 'lib/nudge-email-form';
 
-const LogoDark = 'assets/gravity-icon.png';
+// Absolute, like the footer's copy: a relative URL resolves against the
+// current directory and 404s on nested routes such as /blog/compare/<slug>.
+const LogoDark = '/assets/gravity-icon.png';
 
 export default function Header({ className }) {
   // The header also renders on /privacy and /terms, which have no signup form —
@@ -122,6 +124,11 @@ const styles = {
       // Was theme index 2 (16px) — brought down with the rest of the bar.
       fontSize: '15px',
       fontWeight: 'body',
+      // The scroll links render an <a> with no href, so the browser never
+      // styled them as links. Real routes (Blog) do carry an href and arrived
+      // underlined and visited-purple until these two were set explicitly.
+      color: 'text',
+      textDecoration: 'none',
       px: [4, null, null, null, 3, 4, 4],
       cursor: 'pointer',
       lineHeight: '1.2',
