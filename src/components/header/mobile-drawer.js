@@ -137,6 +137,7 @@ const styles = {
       fontSize: '16px',
       fontWeight: '500',
       color: 'text_white',
+      textDecoration: 'none',
       py: '15px',
       cursor: 'pointer',
       borderBottom: '1px solid #e8e5e5',

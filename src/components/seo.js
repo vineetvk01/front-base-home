@@ -14,6 +14,9 @@ export default function SEO({
   // Remove "c_pad,w_1200,h_630,b_auto/" to serve the original framing.
   image = 'https://res.cloudinary.com/ditoriefv/image/upload/c_pad,w_1200,h_630,b_auto/v1795313203/production/static-images/share_card_frontbaseapp.png',
   siteName = 'Frontbase',
+  // og:type. 'website' suits the landing and legal pages; blog posts pass
+  // 'article' so shares and crawlers treat them as a dated piece of writing.
+  type = 'website',
   twitterCard = 'summary_large_image',
   keywords = [
     'newsletter platform',
@@ -46,7 +49,7 @@ export default function SEO({
     },
     {
       property: 'og:type',
-      content: 'website',
+      content: type,
     },
     {
       property: 'og:url',

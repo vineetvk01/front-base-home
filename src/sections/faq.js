@@ -3,7 +3,9 @@ import { useState } from 'react';
 import { Container, Box, Heading, Text, Link } from 'theme-ui';
 import { IoIosArrowDown } from 'react-icons/io';
 
-const faqData = [
+// Exported so pages/index.js can build FAQPage structured data from the same
+// answers this section renders — Google requires the two to match.
+export const faqData = [
   {
     id: 'pricing-model',
     question: 'How does paying per send actually save me money?',

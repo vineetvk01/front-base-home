@@ -15,4 +15,10 @@ export default [
     path: 'pricing',
     label: 'Pricing',
   },
+  {
+    // A real route rather than a landing-page anchor — nav-link.js keys off the
+    // leading slash.
+    path: '/blog',
+    label: 'Blog',
+  },
 ];

@@ -21,3 +21,12 @@ export const canonicalFor = (path = '/') =>
   `${SITE_URL}${path.startsWith('/') ? path : `/${path}`}`;
 
 export default SITE_URL;
+
+// Google truncates result titles at roughly 60 characters. Appending
+// " — Frontbase" to an already-long headline buys brand recognition at the cost
+// of the end of the sentence, so it is only added when it fits.
+const TITLE_BUDGET = 60;
+const BRAND_SUFFIX = ' — Frontbase';
+
+export const pageTitle = (base) =>
+  base.length + BRAND_SUFFIX.length <= TITLE_BUDGET ? `${base}${BRAND_SUFFIX}` : base;

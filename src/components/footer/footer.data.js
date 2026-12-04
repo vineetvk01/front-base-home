@@ -5,6 +5,10 @@ export default {
       label: 'Home',
     },
     {
+      path: '/blog',
+      label: 'Blog',
+    },
+    {
       path: '/privacy',
       label: 'Privacy',
     },
