@@ -21,7 +21,7 @@ pricingAsOf: 'December 4, 2026'
 # subscribers; Creator is $33/mo and Pro $66/mo "for 1,000 email subscribers"
 # (annual billing is $390 and $790 a year, so the $33/$66 figures look like the
 # annual-equivalent rate — the monthly-billing rate is higher).
-draft: false
+draft: true
 tags:
   - kit alternative
   - convertkit alternative
@@ -113,6 +113,14 @@ Frontbase is the better fit above the free-tier line, or below it when you need
 automations and unbranded email and are comparing against Creator rather than
 against Free — and when you would rather pay for the sends than for the size of
 the list.
+
+<!-- MEDIA SLOT — replace this whole comment with the line below, swapping in
+     your Cloudinary URL. A .gif works; the same delivery URL ending .mp4 is
+     transcoded by Cloudinary and renders as a silent looping video at roughly a
+     tenth of the bytes. The quoted string is the caption and is optional.
+
+![Importing a Kit subscriber export into Frontbase](https://res.cloudinary.com/ditoriefv/video/upload/production/blog/kit-import.mp4 "Tags come across as tags, so your segments survive the move.")
+-->
 
 ## Moving from Kit
 

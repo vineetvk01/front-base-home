@@ -75,6 +75,14 @@ Two things that follow from metering sends rather than subscribers:
   not appear on the bill, so a win-back campaign is a deliverability decision
   rather than a budget one.
 
+<!-- MEDIA SLOT — replace this whole comment with the line below, swapping in
+     your Cloudinary URL. A .gif works; the same delivery URL ending .mp4 is
+     transcoded by Cloudinary and renders as a silent looping video at roughly a
+     tenth of the bytes. The quoted string is the caption and is optional.
+
+![Frontbase and beehiiv pricing side by side at the same list size](https://res.cloudinary.com/ditoriefv/video/upload/production/blog/frontbase-vs-beehiiv-pricing.mp4 "The same list, the same weekly send, two different meters.")
+-->
+
 ## Side by side
 
 Where beehiiv does more, this table says so.
@@ -119,6 +127,14 @@ not useful to anyone:
 Frontbase is the better fit when the newsletter is the product, the list is
 large or growing fast, and you would rather the bill track your publishing
 schedule than your signup count.
+
+<!-- MEDIA SLOT — replace this whole comment with the line below, swapping in
+     your Cloudinary URL. A .gif works; the same delivery URL ending .mp4 is
+     transcoded by Cloudinary and renders as a silent looping video at roughly a
+     tenth of the bytes. The quoted string is the caption and is optional.
+
+![Importing a beehiiv subscriber export into Frontbase](https://res.cloudinary.com/ditoriefv/video/upload/production/blog/beehiiv-import.mp4 "A beehiiv export imports as it comes — unsubscribes stay suppressed.")
+-->
 
 ## Moving from beehiiv
 

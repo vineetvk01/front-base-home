@@ -26,7 +26,7 @@ pricingAsOf: 'December 4, 2026'
 # Automation flows: none on Free, up to 4 flow steps on Essentials, up to 200
 # flows on Standard and Premium. A/B and multivariate testing are listed under
 # Premium. The Essentials contact ceiling was not stated on the page.
-draft: false
+draft: true
 tags:
   - mailchimp alternative
   - newsletter pricing
@@ -113,6 +113,14 @@ Where Mailchimp does more, this table says so.
 
 Frontbase is the better fit when you are publishing to readers rather than
 running campaigns against contacts, and the bill should follow the send schedule.
+
+<!-- MEDIA SLOT — replace this whole comment with the line below, swapping in
+     your Cloudinary URL. A .gif works; the same delivery URL ending .mp4 is
+     transcoded by Cloudinary and renders as a silent looping video at roughly a
+     tenth of the bytes. The quoted string is the caption and is optional.
+
+![Importing a Mailchimp audience export into Frontbase](https://res.cloudinary.com/ditoriefv/video/upload/production/blog/mailchimp-import.mp4 "Cleaned and unsubscribed contacts stay suppressed on import.")
+-->
 
 ## Moving from Mailchimp
 

@@ -16,19 +16,158 @@ import path from 'path';
 import matter from 'gray-matter';
 import { marked } from 'marked';
 import { slugify } from 'lib/slug';
+// Relative, not the `lib/` alias: the registry lives beside the markdown it
+// serves, under content/, because that is where someone adding a post will look
+// for it.
+import media from '../../content/media';
 
-// Slugged heading ids, so sections can be linked directly (the comparison cards
-// point at each page's "Moving from <competitor>" heading). marked does not add
-// ids of its own.
+// How many times the Frontbase name is linked back to the home page in a single
+// page's body. Set to every mention by request.
+//
+// Worth knowing if the pages ever look over-linked: a long comparison page says
+// "Frontbase" around fifteen times, so this produces fifteen homepage links with
+// identical anchor text on one page. Set it back to 1 for first-mention-only,
+// which is the more conventional choice; nothing else in the code cares.
+const BRAND_LINK_LIMIT = Infinity;
+
+// Inside these, a brand mention is left alone: a link cannot nest, and headings
+// and code are not places for a body-copy cross-link.
+//
+// `th` is here for a different reason. A linked column header reads as a sort
+// control — a reader clicks expecting the table to reorder and gets sent to the
+// home page instead. Body cells (`td`) are ordinary content and still link.
+const NO_BRAND_LINK_INSIDE = new Set([
+  'a',
+  'code',
+  'pre',
+  'h1',
+  'h2',
+  'h3',
+  'h4',
+  'h5',
+  'h6',
+  'figcaption',
+  'th',
+]);
+
+// Turns `gif:<key>` into a real source by looking the key up in content/media.js.
+// Alt text and caption fall back to the registry's, so a reused asset is
+// described once; writing them inline still wins.
+//
+// An unknown key, or one whose `src` is still empty, throws. That is deliberate:
+// a build that fails naming the key is recoverable in a minute, and a build that
+// succeeds with a broken image is found by a reader.
+const MEDIA_PREFIX = 'gif:';
+
+const resolveMedia = (token) => {
+  const { href, title, text } = token;
+  if (!href.startsWith(MEDIA_PREFIX)) return token;
+
+  const key = href.slice(MEDIA_PREFIX.length).trim();
+  const entry = media[key];
+
+  if (!entry) {
+    throw new Error(
+      `Unknown media key "${key}". Add it to content/media.js, or check the spelling. ` +
+        `Known keys: ${Object.keys(media).join(', ') || '(none yet)'}`
+    );
+  }
+  if (!entry.src) {
+    throw new Error(
+      `Media key "${key}" exists in content/media.js but has no src yet. ` +
+        `Add the URL, or comment the reference out of the markdown until you have one.`
+    );
+  }
+
+  return {
+    ...token,
+    href: entry.src,
+    text: text || entry.alt || '',
+    title: title || entry.caption || '',
+  };
+};
+
 const renderer = {
+  // Slugged heading ids, so sections can be linked directly (the comparison
+  // cards point at each page's "Moving from <competitor>" heading). marked does
+  // not add ids of its own.
   heading(token) {
     const text = this.parser.parseInline(token.tokens);
     const level = token.depth;
     return `<h${level} id="${slugify(text)}">${text}</h${level}>\n`;
   },
+
+  // Images become figures, so a GIF or screenshot can carry a caption:
+  //
+  //   ![Alt text](https://res.cloudinary.com/.../demo.gif "The caption")
+  //
+  // An .mp4 or .webm source renders as a silent looping video instead of an
+  // image. That is the same thing to a reader and roughly a tenth of the bytes:
+  // a few seconds of screen capture is commonly 5-15 MB as a GIF and under a
+  // megabyte as H.264. Cloudinary will transcode an uploaded GIF for you — the
+  // same delivery URL with .mp4 in place of .gif.
+  image(token) {
+    const { href, title, text } = resolveMedia(token);
+    const caption = title ? `<figcaption>${title}</figcaption>` : '';
+    const isVideo = /\.(mp4|webm)(\?.*)?$/i.test(href);
+
+    const media = isVideo
+      ? // No preload hint: it conflicts with autoplay (Safari in particular will
+        // hold off starting until interaction), and these are GIF-sized anyway.
+        `<video src="${href}" autoplay muted loop playsinline${
+          text ? ` aria-label="${text}"` : ' aria-hidden="true"'
+        }></video>`
+      : // lazy + async: these sit below the fold in a long article, so they
+        // should not compete with the text for the first paint.
+        `<img src="${href}" alt="${text}" loading="lazy" decoding="async" />`;
+
+    return `<figure>${media}${caption}</figure>`;
+  },
 };
 
 marked.use({ renderer });
+
+// marked wraps a standalone image in a paragraph, which would put a <figure>
+// inside a <p> — invalid, and browsers close the <p> early and leave the
+// figure's siblings orphaned.
+const unwrapFigures = (html) =>
+  html.replace(/<p>\s*(<figure>[\s\S]*?<\/figure>)\s*<\/p>/g, '$1');
+
+// Links the first body-copy mention of the brand back to the home page. Splits
+// on tags rather than using a regex over the whole document, so a mention
+// already inside a link, a heading or a code block is skipped instead of
+// producing nested anchors.
+//
+// The href is relative on purpose: "/" resolves correctly on localhost, on a
+// Netlify preview build and in production, where an absolute URL would send
+// preview traffic to the live site and would need changing again if the site
+// moves off the subdomain.
+const linkBrandMentions = (html) => {
+  let remaining = BRAND_LINK_LIMIT;
+  let depth = 0;
+
+  return html
+    .split(/(<[^>]+>)/)
+    .map((part) => {
+      if (part.startsWith('<')) {
+        const match = /^<\/?([a-zA-Z0-9]+)/.exec(part);
+        const tag = match && match[1].toLowerCase();
+        if (tag && NO_BRAND_LINK_INSIDE.has(tag)) {
+          if (part.startsWith('</')) depth = Math.max(0, depth - 1);
+          else if (!part.endsWith('/>')) depth += 1;
+        }
+        return part;
+      }
+
+      if (remaining <= 0 || depth > 0 || !/\bFrontbase\b/.test(part)) return part;
+      remaining -= 1;
+      return part.replace(/\bFrontbase\b/, '<a href="/">Frontbase</a>');
+    })
+    .join('');
+};
+
+const renderMarkdown = (markdown) =>
+  linkBrandMentions(unwrapFigures(marked.parse(markdown)));
 
 const CONTENT_ROOT = path.join(process.cwd(), 'content', 'blog');
 
@@ -141,7 +280,7 @@ export const getComparisonSlugs = (options) =>
 
 const read = (collection, slug) => {
   const post = readPost(collection, `${slug}.md`);
-  return { ...post, html: marked.parse(post.markdown) };
+  return { ...post, html: renderMarkdown(post.markdown) };
 };
 
 export const getPost = (slug) => read(null, slug);

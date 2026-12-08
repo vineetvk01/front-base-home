@@ -206,6 +206,32 @@ const blogStyles = {
         fontSize: 'inherit',
       },
     },
+    // Figures carry the GIFs and screenshots. The margin lives here rather than
+    // on the media itself, so an uncaptioned figure and a captioned one sit the
+    // same distance from the surrounding copy.
+    figure: {
+      m: 0,
+      my: ['24px', '30px'],
+    },
+    'figure img, figure video': {
+      display: 'block',
+      width: '100%',
+      height: 'auto',
+      borderRadius: '10px',
+      border: '1px solid',
+      borderColor: 'border_color',
+      // Neutral backdrop while a GIF or screenshot is still arriving, instead of
+      // the copy jumping against a transparent gap.
+      backgroundColor: 'background_secondary',
+    },
+    figcaption: {
+      mt: '10px',
+      fontSize: ['13px', '14px'],
+      lineHeight: 1.6,
+      color: 'text_secondary',
+      textAlign: 'center',
+    },
+    // Loose images, for anything written as plain markdown outside a figure.
     img: {
       maxWidth: '100%',
       height: 'auto',

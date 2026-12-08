@@ -33,6 +33,8 @@ So the bill you receive is not really a bill for what the platform does for you.
 It is a bill indexed to how successful you have been, which is a different thing
 entirely.
 
+![](gif:crab_crying_over_bill)
+
 ## Three places it bites
 
 **Inactive subscribers become a line item.** Every list accumulates people who
@@ -76,6 +78,8 @@ month to month if your schedule is irregular, and a very large list mailed very
 frequently will pay real money — as it should, because that is genuinely a lot of
 sending. What it will not do is charge you for an audience you are not currently
 talking to.
+
+![](gif:billing_waiter_spong_bob)
 
 ## The question worth asking your platform
 
