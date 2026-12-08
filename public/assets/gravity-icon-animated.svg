@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Frontbase">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-77.5 -77.5 667 667" width="667" height="667" role="img" aria-label="Frontbase">
   <title>Frontbase</title>
 
   <!--
@@ -6,6 +6,15 @@
     off the PNG rather than eyeballed: orbit centreline radius 247, centre rings
     at 127 and 77, satellites at radius 70 sitting on the orbit at 45 and 225
     degrees, all with a 17px stroke, in #428DFF / #E3E7F2 / #A4C2F7.
+
+    The canvas is wider than the PNG's 512 and its origin is negative, which is
+    the whole reason this file is not a straight 0 0 512 512. A satellite reaches
+    247 + 70 + 17/2 = 325.5 units from the centre, and a 512 box only holds 256 —
+    the PNG gets away with it because its satellites sit at 45 degrees, where
+    they fit diagonally. Rotate them to 0 or 180 and they run off the edge, which
+    is exactly what happened. 667 holds the full sweep at every angle with 8
+    units of margin — 1.5 was geometrically sufficient but came to a fifth of a
+    pixel at the size this renders, which antialiasing can still eat into.
 
     Animated with CSS rather than SMIL. SMIL is the more dependable of the two
     inside an <img src="...svg">, but it cannot be switched off by a media
@@ -22,9 +31,20 @@
   -->
 
   <style>
+    /* fill-box, not a coordinate pair. transform-origin resolves against the
+       viewBox's top-left corner, so "256px 256px" silently stopped meaning the
+       orbit centre the moment the viewBox origin moved to -71: it became
+       (185,185), and the satellites swung around a point up and to the left,
+       clipping the top and left edges.
+
+       The two satellites are diametrically opposite, so the bounding box of
+       this group is exactly centred on the orbit centre — which makes
+       fill-box/center both correct today and immune to any further change to
+       the canvas. */
     .fb-orbit {
       animation: fb-spin 9s linear infinite;
-      transform-origin: 256px 256px;
+      transform-box: fill-box;
+      transform-origin: center;
     }
 
     /* fill-box + center resolves to each satellite's own centre, which is what

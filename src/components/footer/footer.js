@@ -37,7 +37,11 @@ export default function Footer() {
         </Box>
         <Box sx={styles.footer.footerBottomArea}>
           <Link path="/">
-            <Image src={FooterLogo} alt="Frontbase" style={{ height: '80px' }} />
+            {/* 102px, not 80: the animated SVG's canvas is 654 units wide against the
+                PNG's 512, because a satellite sweeping to 0 or 180 degrees needs
+                room the square never had. The extra height cancels that out, so
+                the orbit renders at the same size it did before. */}
+            <Image src={FooterLogo} alt="Frontbase" style={{ height: '104px' }} />
           </Link>
           <Box sx={styles.footer.menus}>
             <nav>
