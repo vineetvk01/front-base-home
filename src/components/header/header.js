@@ -1,6 +1,5 @@
 /** @jsxImportSource theme-ui */
-import { Box, Container, Flex, Button, Text } from 'theme-ui';
-import Logo from 'components/logo';
+import { Container, Flex, Button, Image, Text } from 'theme-ui';
 import { DrawerProvider } from '../../contexts/drawer/drawer.provider';
 import MobileDrawer from './mobile-drawer';
 import NavLink from './nav-link';
@@ -29,12 +28,22 @@ export default function Header({ className }) {
       <DrawerProvider>
         <header sx={styles.header} className={className} id="header">
           <Container sx={styles.container}>
-            <Box sx={styles.brand}>
-              <Logo src={LogoDark} style={{ width: '30px' }} />
-              <Text variant="heading" sx={styles.brandName}>
+            {/* One link around the icon and the wordmark: the two read as a
+                single brand, and previously only the icon was clickable. The
+                image is alt="" because the text beside it inside the same
+                anchor already names the destination — alt text here would make
+                a screen reader announce the brand twice. */}
+            <a href="/" sx={styles.brand} aria-label="Frontbase — home">
+              <Image
+                src={LogoDark}
+                alt=""
+                aria-hidden="true"
+                sx={styles.brandMark}
+              />
+              <Text as="span" variant="heading" sx={styles.brandName}>
                 FrontBase
               </Text>
-            </Box>
+            </a>
             <Flex as="nav" sx={styles.nav}>
               {menuItems.map(({ path, label, onClick }, i) => (
                 <NavLink key={i} path={path} label={label} onClick={onClick} />
@@ -88,14 +97,29 @@ const styles = {
   brand: {
     display: 'flex',
     alignItems: 'center',
-    gap: '8px',
+    // Was 8px here plus a 15px margin-right inside the old Logo component — 23px
+    // all told, which read as two separate elements rather than one wordmark.
+    gap: '7px',
+    flexShrink: 0,
+    textDecoration: 'none',
+    color: 'inherit',
+    cursor: 'pointer',
+  },
+  brandMark: {
+    width: '30px',
+    height: 'auto',
+    display: 'block',
     flexShrink: 0,
   },
   brandName: {
     fontSize: ['17px', '18px', null, null, '19px'],
+    // Bolder than the theme's heading weight (500), so the wordmark holds its
+    // own against the nav rather than reading as body copy.
+    fontWeight: 700,
     lineHeight: 1.2,
     letterSpacing: '-0.01em',
     whiteSpace: 'nowrap',
+    color: 'inherit',
   },
   cta: {
     flexShrink: 0,
