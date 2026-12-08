@@ -245,11 +245,26 @@ const blogStyles = {
       borderColor: 'border_color',
       my: ['28px', '34px'],
     },
+    // display:block + overflow-x is the standard way to let a wide table scroll
+    // inside a fixed reading column. The price matrix has six columns and will
+    // not fit 760px on a phone, and a squeezed table is less readable than one
+    // the reader swipes.
     table: {
-      width: '100%',
+      display: 'block',
+      maxWidth: '100%',
+      overflowX: 'auto',
       borderCollapse: 'collapse',
       mb: '16px',
       fontSize: ['14px', '15px'],
+    },
+    'th, td': {
+      whiteSpace: 'nowrap',
+    },
+    // The leading column is usually a label that can wrap; the figures are what
+    // need to stay on one line.
+    'td:first-of-type, th:first-of-type': {
+      whiteSpace: 'normal',
+      minWidth: '150px',
     },
     'th, td': {
       textAlign: 'left',

@@ -7,26 +7,6 @@ author: 'Frontbase'
 competitor: 'Mailchimp'
 pricingSource: 'mailchimp.com/pricing/marketing'
 pricingAsOf: 'December 4, 2026'
-# STILL A DRAFT — one thing left to fill in. mailchimp.com/pricing/marketing
-# computes prices from a contact-count selector and renders them in the
-# currency of whoever is looking, so the tier prices could not be verified
-# automatically. Open the page, set the contact selector to 1,000 / 4,000 /
-# 10,000 / 50,000 / 100,000, read the Essentials and Standard prices in USD,
-# fill in the rows marked "verify", then delete this comment and `draft: true`.
-#
-# Two traps when you read those numbers off the page:
-#  - Mailchimp is currently advertising 50% off for 12 months, and the headline
-#    figures on the page ALREADY include that discount. The table below should
-#    quote the regular price, with the promo mentioned separately.
-#  - Check which currency the page served you before copying a figure.
-#
-# Verified from the page on December 4, 2026: Free is capped at 250 contacts and
-# 500 sends a month (250/day). Monthly send allowances are 10x contacts on
-# Essentials, 12x on Standard, 15x on Premium, with overages past that.
-# Automation flows: none on Free, up to 4 flow steps on Essentials, up to 200
-# flows on Standard and Premium. A/B and multivariate testing are listed under
-# Premium. The Essentials contact ceiling was not stated on the page.
-draft: true
 tags:
   - mailchimp alternative
   - newsletter pricing
@@ -54,28 +34,46 @@ the two numbers are linked there in a way they are not here.
 
 ## What it costs a month
 
-Both columns use the cheapest plan with room for the job: **one issue a week**,
-about 4.3 emails per subscriber per month. Monthly billing, USD, at regular
-prices rather than promotional ones.
+Both columns assume **one issue a week**, about 4.3 emails per subscriber a
+month. Frontbase charges for the sends: Starter is $19 for 10,000 emails a
+month, Growth is $49 for 50,000 and Scale is $99 for 150,000, with anything past
+a plan's allowance at $0.40 per thousand.
 
-| Contacts | Emails / month | Frontbase | Mailchimp |
-| --- | --- | --- | --- |
-| 1,000 | ~4,300 | $19 Starter | Essentials *(verify)* |
-| 4,000 | ~17,300 | $49 Growth | Essentials *(verify)* |
-| 10,000 | ~43,300 | $49 Growth | Essentials *(verify)* |
-| 50,000 | ~216,700 | $126 Scale + overage | Essentials *(verify)* |
-| 100,000 | ~433,300 | $212 Scale + overage | Standard *(verify)* |
+| Contacts | Emails / month | Frontbase |
+| --- | --- | --- |
+| 1,000 | ~4,300 | **$19** Starter |
+| 4,000 | ~17,300 | **$49** Growth |
+| 10,000 | ~43,300 | **$49** Growth |
+| 50,000 | ~216,700 | **$126** Scale, including ~$27 of overage |
+| 100,000 | ~433,300 | **$212** Scale, including ~$113 of overage |
 
-How the Frontbase column is built: Starter is $19 for 10,000 emails a month,
-Growth is $49 for 50,000 and Scale is $99 for 150,000. Past a plan's included
-volume, additional email is $0.40 per thousand — so the 50,000-contact row is $99
-plus about $27 of overage, and the 100,000-contact row is $99 plus about $113.
+Annual billing is ten months' price, so two months free.
 
-Three things to know about the Mailchimp column. It is free under 250 contacts,
-which Frontbase is not — though the free plan allows only 500 sends a month.
-Its contact tiers step in bands, so crossing a band by a single contact moves the
-price. And Mailchimp is currently advertising 50% off for twelve months, so your
-first year costs less than the figures above and your second year does not.
+### Where Mailchimp sits against that
+
+Mailchimp's free plan stops at **250 contacts and 500 emails a month** (250 a
+day), which is a trial rather than a tier a newsletter can live on. Paid plans
+run Essentials, Standard and Premium, priced by how many contacts are in the
+audience.
+
+The part worth understanding before comparing any two numbers is that Mailchimp
+meters **both sides**. Each plan includes a monthly send allowance pegged to your
+contact count — **ten times your contacts on Essentials**, twelve times on
+Standard, fifteen times on Premium — and overages apply past it. A weekly
+newsletter uses about 4.3 sends per contact a month, so it fits; a daily one does
+not, and on Mailchimp that is a second bill rather than a bigger plan.
+
+We are not quoting Mailchimp's price per contact band here. Its pricing page
+computes those from an on-page selector and renders them in the currency of
+whoever is looking, and the headline figures currently include a *50% off for 12
+months* promotion — so any number repeated here would be wrong for most readers
+and wrong for everyone in year two. Put your contact count into
+[mailchimp.com/pricing/marketing](https://mailchimp.com/pricing/marketing/) and
+compare the regular price against the Frontbase column above.
+
+What does not change with the figures: Mailchimp counts contacts in the
+audience, Frontbase counts emails out the door. Three thousand people you have
+not mailed since last year are a line item on one and invisible on the other.
 
 ## Side by side
 

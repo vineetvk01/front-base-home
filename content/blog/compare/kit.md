@@ -10,18 +10,6 @@ priceUs: '$49'
 priceThem: 'free'
 pricingSource: 'kit.com/pricing'
 pricingAsOf: 'December 4, 2026'
-# STILL A DRAFT — one thing left to fill in. kit.com/pricing computes its tier
-# prices in a subscriber slider, so they are not in the page source and could not
-# be verified automatically. Open kit.com/pricing, set the slider to 4,000 /
-# 10,000 / 50,000 / 100,000 with MONTHLY billing selected, put the Creator
-# figures into the price table below (marked "verify"), then delete this comment
-# and `draft: true`.
-#
-# Verified from the page on December 4, 2026: Free covers up to 10,000
-# subscribers; Creator is $33/mo and Pro $66/mo "for 1,000 email subscribers"
-# (annual billing is $390 and $790 a year, so the $33/$66 figures look like the
-# annual-equivalent rate — the monthly-billing rate is higher).
-draft: true
 tags:
   - kit alternative
   - convertkit alternative
@@ -48,28 +36,43 @@ a limit, while Frontbase's tiers are measured in emails sent.
 
 ## What it costs a month
 
-Both columns use the cheapest plan with room for the job: **one issue a week**,
-about 4.3 emails per subscriber per month. Monthly billing, USD. Frontbase annual
-billing is ten months' price, so two months free.
+Both columns assume **one issue a week**, about 4.3 emails per subscriber a
+month. Frontbase charges for the sends: Starter is $19 for 10,000 emails a
+month, Growth is $49 for 50,000 and Scale is $99 for 150,000, with anything past
+a plan's allowance at $0.40 per thousand.
 
-| Subscribers | Emails / month | Frontbase | Kit |
-| --- | --- | --- | --- |
-| 1,000 | ~4,300 | $19 Starter | Free — Creator $33 |
-| 4,000 | ~17,300 | $49 Growth | Free — Creator *(verify)* |
-| 10,000 | ~43,300 | $49 Growth | Free — Creator *(verify)* |
-| 50,000 | ~216,700 | $126 Scale + overage | Creator *(verify)* |
-| 100,000 | ~433,300 | $212 Scale + overage | Creator *(verify)* |
+| Subscribers | Emails / month | Frontbase |
+| --- | --- | --- |
+| 1,000 | ~4,300 | **$19** Starter |
+| 4,000 | ~17,300 | **$49** Growth |
+| 10,000 | ~43,300 | **$49** Growth |
+| 50,000 | ~216,700 | **$126** Scale, including ~$27 of overage |
+| 100,000 | ~433,300 | **$212** Scale, including ~$113 of overage |
 
-The Kit column shows the free plan wherever it fits the list size, with the
-Creator price alongside — because if you need sequences, automations or your
-emails without Kit's branding, the Creator figure is the one you will actually
-pay.
+Annual billing is ten months' price, so two months free.
 
-How the Frontbase column is built: Starter is $19 for 10,000 emails a month,
-Growth is $49 for 50,000 and Scale is $99 for 150,000. Past a plan's included
-volume, additional email is $0.40 per thousand — so the 50,000-subscriber row is
-$99 plus about $27 of overage, and the 100,000-subscriber row is $99 plus about
-$113.
+### Where Kit sits against that
+
+Kit's free plan covers **up to 10,000 subscribers**, so across the first three
+rows above Kit is free and Frontbase is not. That is a real advantage and the
+honest comparison at that size is not about price at all — it is about what the
+free tier withholds, which is the whole section below.
+
+Paid plans start at **Creator, from $33 a month for 1,000 subscribers**
+($390 a year). Above the free tier Kit's price rises with the list, and crossing
+a plan's limit moves you up a subscriber tier automatically.
+
+We are not quoting Kit's price at 50,000 or 100,000 subscribers here, because Kit
+publishes those only through the slider on its own pricing page rather than as a
+table — and a competitor's prices repeated second-hand are exactly the kind of
+number that goes stale and misleads. Put your list size into
+[kit.com/pricing](https://kit.com/pricing) and compare it against the Frontbase
+column above.
+
+The structural difference holds at every size regardless: Kit's bill is set by
+how many subscribers you have, and Frontbase's by how much you send. A list you
+mail fortnightly instead of weekly halves the Frontbase column and changes
+nothing on Kit's.
 
 ## Side by side
 

@@ -13,6 +13,24 @@ export const faqData = [
       'Most platforms price on list size, so a reader who has not opened anything in a year costs you the same as your most engaged subscriber — and your bill climbs every time you grow. Frontbase meters sends instead. A 25,000-name list mailed once a week is 100,000 emails a month; the same list mailed twice a month is 50,000. You decide which, and the bill follows that decision rather than the size of the list sitting behind it.',
   },
   {
+    id: 'what-counts-as-an-email',
+    question: 'What counts as an email?',
+    answer:
+      'Every email we send on your behalf: issues, test sends, and the automated ones like a welcome or a confirmation. An issue to 1,000 subscribers is 1,000 emails. The count resets on your billing date each month and unused sends do not roll over, so a quiet month does not bank credit for a busy one.',
+  },
+  {
+    id: 'what-counts-as-a-subscriber',
+    question: 'What counts as a subscriber?',
+    answer:
+      'For billing, nothing — subscribers are unlimited on every plan, so the number on your list never changes your price. It only matters for how many emails an issue uses: people who have not confirmed yet, who unsubscribed, or who hard-bounced are excluded from sends, so they do not consume your allowance either.',
+  },
+  {
+    id: 'other-platforms',
+    question: "How do other platforms' prices compare?",
+    answer:
+      'We keep a page that works it out at five list sizes, with the scenario and the source for every figure stated, and gaps left where a platform only publishes its prices behind a slider. It is at /blog/newsletter-platform-pricing, and there are per-platform pages for beehiiv, Mailchimp and Kit.',
+  },
+  {
     id: 'migration',
     question: 'Can I bring my list over from Substack, Ghost or Mailchimp?',
     answer:
@@ -41,6 +59,12 @@ export const faqData = [
     question: 'Can I charge readers for a paid tier?',
     answer:
       'On the Scale plan, yes — connect Stripe and you can gate issues behind a paid tier, with Frontbase handling the member list and access. We do not take a percentage of your subscription revenue; you pay for sends like everyone else and keep the rest. Starter and Growth are free-newsletter plans.',
+  },
+  {
+    id: 'free-trial',
+    question: 'Is there a free trial?',
+    answer:
+      'Yes — 14 days, with no credit card. You can send real issues to your real list during it, so the trial tells you what you actually need to know: whether your mail lands. If you decide against it, do nothing and it simply ends.',
   },
   {
     id: 'billing',
