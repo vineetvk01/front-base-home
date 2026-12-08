@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Frontbase">
+  <title>Frontbase</title>
+
+  <!--
+    Animated version of assets/gravity-icon.png. Geometry and palette were read
+    off the PNG rather than eyeballed: orbit centreline radius 247, centre rings
+    at 127 and 77, satellites at radius 70 sitting on the orbit at 45 and 225
+    degrees, all with a 17px stroke, in #428DFF / #E3E7F2 / #A4C2F7.
+
+    Animated with CSS rather than SMIL. SMIL is the more dependable of the two
+    inside an <img src="...svg">, but it cannot be switched off by a media
+    query, and an element that animates forever regardless of the reader's
+    motion preference is the one thing this file has to get right — the rest of
+    the site already honours prefers-reduced-motion. With CSS, a reader who asks
+    for reduced motion gets the static logo, and the worst case in a renderer
+    that ignores the stylesheet is also the static logo.
+
+    The satellites orbit as one group, and each counter-rotates about its own
+    centre at the same rate. Without that the shading would spin with the
+    satellite and the light source would appear to tumble; this way the
+    highlight stays put while the satellite travels.
+  -->
+
+  <style>
+    .fb-orbit {
+      animation: fb-spin 9s linear infinite;
+      transform-origin: 256px 256px;
+    }
+
+    /* fill-box + center resolves to each satellite's own centre, which is what
+       the counter-rotation has to turn about. A view-box origin would resolve
+       against the whole canvas and send them swinging. */
+    .fb-counter {
+      animation: fb-spin-back 9s linear infinite;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    @keyframes fb-spin {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+
+    @keyframes fb-spin-back {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(-360deg); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .fb-orbit,
+      .fb-counter {
+        animation: none;
+      }
+    }
+  </style>
+
+  <defs>
+    <clipPath id="fb-sat-clip">
+      <circle cx="0" cy="0" r="70" />
+    </clipPath>
+
+    <clipPath id="fb-core-clip">
+      <circle cx="256" cy="256" r="127" />
+    </clipPath>
+
+    <g id="fb-satellite">
+      <circle cx="0" cy="0" r="70" fill="#E3E7F2" />
+      <!-- Depth on the lower right, clipped to the disc. -->
+      <g clip-path="url(#fb-sat-clip)">
+        <circle cx="26" cy="26" r="70" fill="#A4C2F7" />
+      </g>
+      <circle cx="0" cy="0" r="70" fill="none" stroke="#428DFF" stroke-width="17" />
+    </g>
+  </defs>
+
+  <!-- Orbit -->
+  <circle cx="256" cy="256" r="247" fill="none" stroke="#428DFF" stroke-width="17" />
+
+  <!-- Centre: static, so its shading keeps a fixed light direction -->
+  <g>
+    <circle cx="256" cy="256" r="127" fill="#E3E7F2" />
+    <g clip-path="url(#fb-core-clip)">
+      <circle cx="292" cy="292" r="127" fill="#A4C2F7" />
+    </g>
+    <circle cx="256" cy="256" r="127" fill="none" stroke="#428DFF" stroke-width="17" />
+    <circle cx="256" cy="256" r="77" fill="#E3E7F2" stroke="#428DFF" stroke-width="17" />
+  </g>
+
+  <!-- Satellites, 180 degrees apart, orbiting as one group -->
+  <g class="fb-orbit">
+    <g transform="translate(430.66 81.34)">
+      <g class="fb-counter"><use href="#fb-satellite" /></g>
+    </g>
+    <g transform="translate(81.34 430.66)">
+      <g class="fb-counter"><use href="#fb-satellite" /></g>
+    </g>
+  </g>
+</svg>

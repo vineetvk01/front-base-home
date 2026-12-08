@@ -3,7 +3,11 @@ import { Link } from 'components/link';
 import EmailSignupForm from 'components/email-signup-form';
 import data from './footer.data';
 
-const FooterLogo = '/assets/gravity-icon.png';
+// The animated orbit rather than the flat PNG: 2.8 KB against 41 KB, crisp at
+// any size, and it holds still for readers who ask for reduced motion. The
+// static PNG is still used by the header and as the Organization logo in the
+// structured data, where a share card or a crawler wants a raster.
+const FooterLogo = '/assets/gravity-icon-animated.svg';
 
 // Distinct from the hero form's ids — two elements cannot share one DOM id, and
 // the hero's nudge behaviour looks itself up by id.
@@ -33,7 +37,7 @@ export default function Footer() {
         </Box>
         <Box sx={styles.footer.footerBottomArea}>
           <Link path="/">
-            <Image src={FooterLogo} alt="Logo" style={{ height: "80px" }} />
+            <Image src={FooterLogo} alt="Frontbase" style={{ height: '80px' }} />
           </Link>
           <Box sx={styles.footer.menus}>
             <nav>
