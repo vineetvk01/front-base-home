@@ -73,6 +73,30 @@ const media = {
   //   caption: 'Tags come across as tags, so your segments survive the move.',
   // },
   //
+  // substack_revenue_share: {
+  //   src: '',
+  //   alt: 'What a 10% revenue share costs as a paid newsletter grows',
+  //   caption: 'A flat fee stops growing. A percentage does not.',
+  // },
+  //
+  // substack_import: {
+  //   src: '',
+  //   alt: 'Importing a Substack subscriber export into Frontbase',
+  //   caption: 'Free and paid subscribers come across as separate segments.',
+  // },
+  //
+  // ghost_vs_frontbase_metering: {
+  //   src: '',
+  //   alt: 'Send frequency against list size on two different pricing models',
+  //   caption: 'Ghost charges for who is on the list. Frontbase charges for what you send.',
+  // },
+  //
+  // ghost_import: {
+  //   src: '',
+  //   alt: 'Importing a Ghost member export into Frontbase',
+  //   caption: 'Member tiers come across as segments.',
+  // },
+  //
   // mailchimp_import: {
   //   src: '',
   //   alt: 'Importing a Mailchimp audience export into Frontbase',

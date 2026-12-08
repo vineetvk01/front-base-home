@@ -58,7 +58,8 @@ instead if unbranded email matters to you.
 subscription revenue** instead, plus Stripe's fees. At zero paid subscribers it
 is genuinely free; at 1,000 paid subscribers at $8/month it is around $800 a
 month, which is why a flat platform fee stops looking expensive once a paid tier
-works.
+works. Its own worked example: at $8 a month you keep **$6.61** per paid
+subscriber after its cut and Stripe's fees. A custom domain is a one-time $50.
 
 ## The platforms we could not put a number on
 
@@ -72,13 +73,24 @@ each vendor's own pricing page, checked December 9 2026.
 | Kit (ConvertKit) | Free to 10,000 subscribers. Creator from $33/mo at 1,000 subscribers ($390/yr). Sequences, automations, MCP and branding removal all start on Creator. 3.5% + 30¢ on sales. |
 | Mailchimp | Free to 250 contacts and 500 sends/mo. Essentials, Standard, Premium priced by contact count, each with a send cap pegged to it — 10x contacts on Essentials. Currently advertising 50% off for 12 months, included in its headline figures. |
 | MailerLite | Free to 250 subscribers and 2,500 emails/mo. Comfort from $12/mo, Power from $25/mo. Comfort allows 10x your subscriber tier per month; Power is unlimited sending to 200,000 subscribers. |
-| Ghost | No free plan. Starter $18/mo, Publisher $29/mo, Business $199/mo — all billed yearly; monthly-billing figures are not published on the page. 0% transaction fees on plans that include paid subscriptions. |
+| Ghost | No free plan. Starter $18/mo, Publisher $29/mo, Business $199/mo — all billed yearly; monthly-billing figures are not published on the page. Priced by members, including 1,000 on Starter and Publisher and 10,000 on Business; prices in between come from the slider. Unlimited email sends on every plan. 0% transaction fees, but Starter does not include paid subscriptions at all. |
 | EmailOctopus | Free to 2,500 subscribers and 10,000 emails/mo. Pro from $9/mo billed yearly; the monthly-billing price is not published on the page. |
 | Buttondown | Free for the first 100 subscribers, then priced by active subscriber. Most features are paid add-ons: tagging, paid subscriptions, analytics and RSS are $9/mo each; automations, sponsorships and a custom archive domain are $29/mo each. Prices assume at most one email a day. |
 
 If you want the gaps filled for your own list size, those sliders take about a
 minute each — and the Frontbase column above is a fixed number you can hold them
 against.
+
+## The full comparisons
+
+Each of these goes through cost, features and migration for one platform, and
+says where that platform is the better choice:
+
+- [Frontbase vs Substack](/blog/compare/substack) — a flat fee against a cut of revenue
+- [Frontbase vs beehiiv](/blog/compare/beehiiv) — sends against subscribers
+- [Frontbase vs Ghost](/blog/compare/ghost) — sends against members
+- [Frontbase vs Kit (ConvertKit)](/blog/compare/kit) — and when free wins
+- [Frontbase vs Mailchimp](/blog/compare/mailchimp) — a newsletter tool against a marketing suite
 
 ## Four ways to spend less on a newsletter
 
