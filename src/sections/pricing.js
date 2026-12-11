@@ -27,7 +27,8 @@ export const plans = [
     sends: '10,000 emails per month',
     buttonText: 'Get started',
     buttonVariant: 'secondary',
-    ctaNote: '14-day trial · No credit card',
+    ctaNoteStrong: '14-day free trial',
+    ctaNote: 'No credit card',
     features: [
       { text: 'Unlimited subscribers', isAvailable: true, highlight: true },
       { text: 'Hosted archive & signup page', isAvailable: true },
@@ -48,7 +49,8 @@ export const plans = [
     sends: '50,000 emails per month',
     buttonText: 'Get started',
     buttonVariant: 'primary',
-    ctaNote: '14-day trial · No credit card',
+    ctaNoteStrong: '14-day free trial',
+    ctaNote: 'No credit card',
     highlighted: true,
     featuresIntro: 'Everything in Starter, plus:',
     features: [
@@ -217,7 +219,17 @@ export default function Pricing() {
                 >
                   {plan.buttonText}
                 </Button>
-                <Text sx={styles.ctaNote}>{plan.ctaNote}</Text>
+                <Text sx={styles.ctaNote}>
+                  {plan.ctaNoteStrong && (
+                    <Text as="strong" sx={styles.ctaNoteStrong}>
+                      {plan.ctaNoteStrong}
+                    </Text>
+                  )}
+                  {plan.ctaNoteStrong && plan.ctaNote ? ' · ' : ''}
+                  <Text as="span" sx={styles.ctaNoteRest}>
+                    {plan.ctaNote}
+                  </Text>
+                </Text>
 
                 {plan.featuresIntro && (
                   <Text sx={styles.featuresIntro}>{plan.featuresIntro}</Text>
@@ -497,6 +509,17 @@ const styles = {
     fontSize: '12px',
     color: 'text_secondary',
     mb: ['20px', '24px'],
+  },
+  ctaNoteStrong: {
+    fontSize: '13px',
+    fontWeight: 700,
+    color: 'heading',
+    whiteSpace: 'nowrap',
+  },
+  // Each half holds together, so a narrow card breaks between the two claims
+  // rather than through the middle of "No credit card".
+  ctaNoteRest: {
+    whiteSpace: 'nowrap',
   },
   featuresIntro: {
     fontSize: ['13px', '14px'],

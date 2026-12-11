@@ -92,7 +92,7 @@ export default function Banner() {
             <CiCreditCardOff
               sx={{ ...styles.banner.trustIcon, color: 'primary' }}
             />
-            <Text as="span">No credit card</Text>
+            <Text as="span">14-day trial, no credit card</Text>
           </Box>
           <Box sx={styles.banner.trustItem}>
             <FaBolt sx={{ ...styles.banner.trustIcon, color: 'accent' }} />
