@@ -64,7 +64,7 @@ export const faqData = [
     id: 'free-trial',
     question: 'Is there a free trial?',
     answer:
-      'Yes — 14 days, with no credit card. You can send real issues to your real list during it, so the trial tells you what you actually need to know: whether your mail lands. If you decide against it, do nothing and it simply ends.',
+      'Yes — your first 1,000 emails are free, with no credit card and no time limit. You can send real issues to your real list, so the trial tells you what you actually need to know: whether your mail lands. It ends when those emails are sent rather than on a date, so you are not on a clock while your list is still small. After that, sending pauses until you pick a plan; if you decide against it, do nothing and you are never charged.',
   },
   {
     id: 'billing',

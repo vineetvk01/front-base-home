@@ -80,7 +80,7 @@ and 20,000 free subscribers sits well inside it.
 | Platform fee to publish | $19–$99/month | None |
 | Cut of your subscription revenue | None | 10% ("you keep 90%") |
 | Unlimited subscribers | Every plan | Yes |
-| Free plan | No, 14-day trial without a card | Yes, free at any list size |
+| Free plan | No, first 1,000 emails free without a card | Yes, free at any list size |
 | Custom domain | Every plan | One-time $50 |
 | Hosted archive and signup page | Every plan | Yes |
 | Welcome automation | Every plan | Welcome email |
@@ -134,4 +134,4 @@ includes migration help, and this is the case it is for.
 
 If you are on a custom domain already, your archive can keep its existing URLs.
 
-[Start a 14-day trial](/#pricing) — no credit card.
+[Send your first 1,000 emails free](/#pricing) — no credit card, no time limit.

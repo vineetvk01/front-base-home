@@ -83,7 +83,7 @@ Ghost figures are from its published plan comparison, annual billing.
 | What the price is based on | Emails sent | Members on the list |
 | Included members | Unlimited, every plan | 1,000 Starter, 1,000 Publisher, 10,000 Business |
 | Email sends | By plan, $0.40 per extra thousand | Unlimited, every plan |
-| Free plan | No, 14-day trial without a card | No, free trial offered |
+| Free plan | No, first 1,000 emails free without a card | No, free trial offered |
 | Self-hostable | No | Yes, open source |
 | Platform branding in your emails | Removed from Growth up | Whitelabel on every plan |
 | Full CMS with themes | No, archive and signup page only | Yes, custom themes from Publisher |
@@ -142,4 +142,4 @@ on Ghost, that is a reason to stay on Ghost.
 
 Scale includes migration help with the DNS and warm-up.
 
-[Start a 14-day trial](/#pricing) — no credit card.
+[Send your first 1,000 emails free](/#pricing) — no credit card, no time limit.

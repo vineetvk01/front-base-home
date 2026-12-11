@@ -84,7 +84,7 @@ Where Mailchimp does more, this table says so.
 | What the price is based on | Emails sent | Contacts in the audience |
 | Unlimited subscribers | Every plan | No — contact count sets the tier |
 | Monthly send cap | The plan's email allowance, then $0.40 per thousand | 10x contacts on Essentials, 12x Standard, 15x Premium |
-| Free plan | No, 14-day trial without a card | 250 contacts, 500 sends a month |
+| Free plan | No, first 1,000 emails free without a card | 250 contacts, 500 sends a month |
 | Built for | A newsletter | A marketing programme |
 | Hosted archive and signup page | Every plan | Landing pages and forms |
 | AI drafting and subject lines | Every plan | Yes |
@@ -129,4 +129,4 @@ keep its existing URLs.
 
 Scale includes migration help with the DNS and IP warm-up.
 
-[Start a 14-day trial](/#pricing) — no credit card.
+[Send your first 1,000 emails free](/#pricing) — no credit card, no time limit.

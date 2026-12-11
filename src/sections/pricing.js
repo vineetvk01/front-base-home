@@ -27,7 +27,7 @@ export const plans = [
     sends: '10,000 emails per month',
     buttonText: 'Get started',
     buttonVariant: 'secondary',
-    ctaNoteStrong: '14-day free trial',
+    ctaNoteStrong: 'First 1,000 emails free',
     ctaNote: 'No credit card',
     features: [
       { text: 'Unlimited subscribers', isAvailable: true, highlight: true },
@@ -49,7 +49,7 @@ export const plans = [
     sends: '50,000 emails per month',
     buttonText: 'Get started',
     buttonVariant: 'primary',
-    ctaNoteStrong: '14-day free trial',
+    ctaNoteStrong: 'First 1,000 emails free',
     ctaNote: 'No credit card',
     highlighted: true,
     featuresIntro: 'Everything in Starter, plus:',

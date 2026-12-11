@@ -91,7 +91,7 @@ Where beehiiv does more, this table says so.
 | --- | --- | --- |
 | What the price is based on | Emails sent | Subscribers on the list |
 | Unlimited subscribers | Every plan | No — list size sets the bucket |
-| Free plan | No, 14-day trial without a card | Up to 2,500 subscribers |
+| Free plan | No, first 1,000 emails free without a card | Up to 2,500 subscribers |
 | Platform branding in your emails | Removed from Growth up | Removed on Pro only |
 | Hosted archive and signup page | Every plan | Yes |
 | Welcome automation | Every plan | Lite and Pro |
@@ -146,4 +146,4 @@ archive can keep its existing URLs.
 Scale includes migration help if you would rather not do the DNS and warm-up
 yourself.
 
-[Start a 14-day trial](/#pricing) — no credit card.
+[Send your first 1,000 emails free](/#pricing) — no credit card, no time limit.

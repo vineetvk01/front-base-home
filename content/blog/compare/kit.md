@@ -82,7 +82,7 @@ Where Kit does more, this table says so.
 | --- | --- | --- |
 | What the price is based on | Emails sent | Subscribers on the list |
 | Unlimited subscribers | Every plan | No — crossing a limit upgrades the tier |
-| Free plan | No, 14-day trial without a card | Up to 10,000 subscribers |
+| Free plan | No, first 1,000 emails free without a card | Up to 10,000 subscribers |
 | Platform branding in your emails | Removed from Growth up | Removed on Creator and Pro |
 | Hosted archive and signup page | Every plan | Landing pages and forms |
 | AI drafting and subject lines | Every plan | — |
@@ -133,4 +133,4 @@ segments survive the move.
 
 Scale includes migration help with the DNS and IP warm-up.
 
-[Start a 14-day trial](/#pricing) — no credit card.
+[Send your first 1,000 emails free](/#pricing) — no credit card, no time limit.

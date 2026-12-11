@@ -6,14 +6,14 @@ import styles, { CONTACT_EMAIL } from './legalStyles';
 // sending infrastructure one publisher mailing a purchased list damages
 // delivery for everyone, so the right to review, throttle and suspend has to be
 // stated plainly rather than buried in a general acceptable-use clause.
-const EFFECTIVE_DATE = 'November 21, 2026';
+const EFFECTIVE_DATE = 'December 12, 2026';
 
 // Plan figures are repeated from the pricing section of the landing page. If
 // those change, change them here too — the terms must not contradict the page
 // the customer bought from.
 const PLAN_TERMS = {
   overagePerThousand: '$0.40',
-  trialDays: 14,
+  trialEmails: '1,000',
 };
 
 const SECTIONS = [
@@ -172,10 +172,13 @@ export default function Terms() {
           4. Trials, cancellation and refunds
         </h2>
         <p sx={styles.p}>
-          Paid plans start with a {PLAN_TERMS.trialDays}-day free trial that does
-          not require a card. The trial exists so you can evaluate the Services
-          before paying for them, and it is subject to fair-use sending limits so
-          it cannot be used to send bulk campaigns for free.
+          Paid plans start with a free trial covering the first{' '}
+          {PLAN_TERMS.trialEmails} emails you send. It does not require a card
+          and has no time limit; it ends once those emails have been sent, after
+          which sending pauses until you choose a paid plan. The trial exists so
+          you can evaluate the Services before paying for them, and it is limited
+          to one per customer so it cannot be used to send bulk campaigns for
+          free.
         </p>
         <p sx={styles.p}>
           You can cancel at any time from your account settings, without

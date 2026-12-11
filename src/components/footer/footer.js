@@ -30,8 +30,8 @@ export default function Footer() {
               location="footer"
             />
             <Text sx={styles.formNote}>
-              14-day free trial &middot; No credit card &middot; Unlimited
-              subscribers
+              First 1,000 emails free &middot; No credit card &middot;
+              Unlimited subscribers
             </Text>
           </Box>
         </Box>
